@@ -32,6 +32,9 @@ function love.update(dt)
     if love.keyboard.isDown("d") then dx = dx +1 end
 
     if dx ~= 0 or dy ~= 0  then
+         local length = math.sqrt(dx * dx + dy * dy)
+         dx = dx / length
+         dy = dy / length
     player.animTimer = player.animTimer + dt
 
      if player.animTimer >= 0.1 then
