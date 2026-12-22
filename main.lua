@@ -1,0 +1,60 @@
+function love.load()
+
+    player = {
+        x = 100,
+        y = 100,
+        speed = 200,
+        angle = 0,
+        frames = {},
+        currentFrame = 1,
+        animTimer = 0
+    }
+
+
+    love.graphics.setDefaultFilter("nearest", "nearest")
+
+    player.sheet = love.graphics.newImage("Sprites&tiles/Player.png")
+        for i = 0, 5 do
+            player.frames[i + 1] = love.graphics.newQuad(i * 32, 0, 32, 32, player.sheet:getDimensions())
+
+
+        end
+end
+
+
+function love.update(dt)
+
+    local dx, dy = 0, 0
+
+    if love.keyboard.isDown("w") then dy = dy -1 end
+    if love.keyboard.isDown("s") then dy = dy +1 end
+    if love.keyboard.isDown("a") then dx = dx -1 end
+    if love.keyboard.isDown("d") then dx = dx +1 end
+
+    if dx ~= 0 or dy ~= 0  then
+    player.animTimer = player.animTimer + dt
+
+    if player.animTimer >= 0.1
+    
+
+    else
+    player.currentFrame = 1
+    player.animTimer = 0
+    end
+
+    player.x = player.x + dx * player.speed * dt
+    player.y = player.y + dy * player.speed * dt
+
+    local mouseX, mouseY = love.mouse.getPosition()
+    player.angle = math.atan2(mouseY - player.y, mouseX - player.x) + math.pi / 2
+
+
+end
+
+
+function love.draw()
+
+    love.graphics.draw(player.sheet, player.frames[player.currentFrame], player.x, player.y, player.angle, 3, 3, 16, 16)
+
+    
+end
