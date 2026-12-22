@@ -3,7 +3,7 @@ function love.load()
     player = {
         x = 100,
         y = 100,
-        speed = 200,
+        speed = 300,
         angle = 0,
         frames = {},
         currentFrame = 1,
@@ -34,8 +34,11 @@ function love.update(dt)
     if dx ~= 0 or dy ~= 0  then
     player.animTimer = player.animTimer + dt
 
-    if player.animTimer >= 0.1
-    
+     if player.animTimer >= 0.1 then
+     player.animTimer = 0
+     player.currentFrame = player.currentFrame + 1
+     if player.currentFrame > 6 then player.currentFrame = 1 end
+     end
 
     else
     player.currentFrame = 1
