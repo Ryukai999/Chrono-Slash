@@ -70,4 +70,8 @@ function Player:mousepressed(x, y, button)
     end
 end
 
+function Player:getSlashHitBox()
+    return Slash:getHitBox(self.x, self.y, self.angle)
+end
+
 return Player

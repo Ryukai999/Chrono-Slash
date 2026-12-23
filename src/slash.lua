@@ -28,6 +28,11 @@ end
 function Slash:draw(x, y, angle)
     if self.active then
         love.graphics.draw(self.sheet, self.frames[self.currentFrame], x, y, angle, 3, 3, 16, 26)
+
+        local hb = self:getHitBox(x, y, angle)
+        love.graphics.setColor(1, 0, 0, 0.5)
+        love.graphics.circle("line", hb.x, hb.y, hb.radius)
+        love.graphics.setColor(1, 1, 1)
     end
 end
 
@@ -36,6 +41,20 @@ function Slash:trigger()
         self.active = true
         self.currentFrame = 1
         self.animTimer = 0
+    end
+end
+
+function Slash:getHitBox(playerX, playerY, playerAngle)
+    if self.active then
+        local offsetX = math.cos(playerAngle - math.pi / 2) * 50
+        local offsetY = math.sin(playerAngle - math.pi / 2) * 50
+        return {
+            x = playerX + offsetX,
+            y = playerY + offsetY,
+            radius = 45
+        }
+    else
+        return { x = 0, y = 0, radius = 0 }
     end
 end
 
